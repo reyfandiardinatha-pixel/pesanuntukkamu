@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>buat kamu 🤍</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .page {
+      display: none;
+      background: rgba(255,255,255,0.95);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 350px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      animation: fade 0.8s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    h1 {
+      color: #ff5e78;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #444;
+      font-size: 15px;
+      line-height: 1.7;
+      text-align: left;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 25px;
+      background: #ff5e78;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .love {
+      position: absolute;
+      font-size: 18px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh); opacity: 1; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- halaman 1 -->
+  <div class="page active" id="page1">
+    <h1>halooo kamu 🤍</h1>
+    <p style="text-align:center">
+      ada sedikit hal<br>
+      yg pengen aku sampein ke kamu…<br><br>
+      baca pelan-pelan yaa 🤍
+    </p>
+    <button onclick="nextPage(1)">lanjut</button>
+  </div>
+
+  <!-- halaman 2 -->
+  <div class="page" id="page2">
+    <h1>buat kamu 🤍</h1>
+    <p>
+      jujur yaa,<br><br>
+      ‎aku sering mikir,
+      ‎kok bisa yaa ada orang yg kehadirannya
+      ‎sesederhana itu tapi sepenting ini.<br><br>
+
+      aku suka cara kamu jadi diri kamu sendiri,
+      ‎tanpa dibuat-buat,
+      ‎tanpa perlu jadi siapa-siapa.<br><br>
+
+      kadang aku ngerasa dunia ribet,
+      pikiran penuh,
+      ‎hari terasa berat,
+      ‎tapi entah kenapa
+      ‎ngobrol sama kamu selalu bikin aku ngerasa “ohh, ngga apa apa”.<br><br>
+      
+      makasih yaa sayangg,
+      udah jadi alasan aku senyum setiap harinya,
+      makasih karna ngga ninggalin,
+      bahkan pas aku lagi ngga seru.<br><br>
+      
+      aku ngga janji jadi yg paling sempurna,
+      ‎tapi aku janji satu hal:
+      ‎aku selalu milih kamu,
+      ‎selama kamu masih mau sama aku.<br><br>
+
+      makasih yaa,
+      udah jadi alasan aku bertahan sejauh ini 🤍
+    </p>
+    <button onclick="nextPage(2)">lanjut lagi</button>
+  </div>
+
+  <!-- halaman 3 -->
+  <div class="page" id="page3">
+    <h1>terakhir 🫶</h1>
+    <p style="text-align:center">
+      kalo kamu baca ini sampe sini,<br>
+      berarti kamu penting buat aku.<br><br>
+      jangan pergi yaa…<br>
+      aku sayang banget sama kamu🤍
+    </p>
+    <button onclick="alert('pandi sayang banget sama kamu. 🤍')">
+      peluk dong hihihii🫂
+    </button>
+  </div>
+
+  <script>
+    function nextPage(n) {
+      document.getElementById("page" + n).classList.remove("active");
+      document.getElementById("page" + (n + 1)).classList.add("active");
+    }
+
+    function createLove() {
+      const love = document.createElement("div");
+      love.className = "love";
+      love.innerHTML = "💖";
+      love.style.left = Math.random() * 100 + "vw";
+      love.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(love);
+
+      setTimeout(() => love.remove(), 6000);
+    }
+
+    setInterval(createLove, 350);
+  </script>
+  
+  <audio id="musik" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="document.getElementById('musik').play()">
+  play 🎶
+</button>
+
+</body>
+</html>
